@@ -1,33 +1,19 @@
-const FLASH_PHOTO_KEYWORDS = ["flash", "moment", "disappear", "burn"]; 
 
-let url = $request.url;
-let headers = $request.headers;
+#!name=特来电去广告
+#!desc=拦截特来电开屏广告及第三方广告请求，保留正常业务功能
+#!author=自定义
 
+[Rule]
+# 极火鸟广告联盟
+DOMAIN,target.ads.jihuoniao.com,REJECT
+DOMAIN,ad.report.jihuoniao.com,REJECT
 
-function isFlashPhoto(url) {
-    return FLASH_PHOTO_KEYWORDS.some(keyword => 
-        url.toLowerCase().includes(keyword)
-    );
-}
+# TANX广告
+URL-REGEX,^https?://sdk-config\.tanx\.com/requestConfigV2,REJECT
 
+# 腾讯优量汇广告
+URL-REGEX,^https?://sdkquic\.e\.qq\.com/launch,REJECT
+URL-REGEX,^https?://v2mi\.gdt\.qq\.com/gdt_mview\.fcg,REJECT
 
-function notify(title, subtitle, openUrl) {
-    $notification.post(
-        title,
-        subtitle,
-        "点击在Safari中查看闪照",
-        { "open-url": openUrl }
-    );
-}
-
-(async () => {
-
-    const isBluedApp = headers["User-Agent"]?.match(/Blued|Media/i);
-    
-    if (isBluedApp && isFlashPhoto(url)) {
-        notify("📸 Blued闪照提醒", "点击查看对方闪照", url);
-        console.log(`捕获闪照: ${url}`);
-    }
-    
-    $done({});
-})();
+# 字节广告互动组件
+URL-REGEX,^https?://lf-cdn-tos\.bytescm\.com/obj/static/ad/play-comp/playable-component-sdk/,REJECT
