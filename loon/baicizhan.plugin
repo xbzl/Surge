@@ -1,0 +1,18 @@
+#!name= 百词斩去广告
+#!author=@无名
+#!icon=https://raw.githubusercontent.com/xbzl/Plugins-Loon/main/Baicizhan/baicizhan1.png
+#!desc= 移除开屏广告、弹出广告
+#!loon_version= 3.3.0(853)
+#!homepage= https://github.com/xbzl/Surge
+
+
+[Map Local]
+#弹窗配置
+^http:\/\/advertise\.baicizhan\.com\/rpc\/advertise\/* data-type=text data="{}" status-code=200
+^http:\/\/advertise\.bczeducation\.cn\/rpc\/advertise\/* data-type=text data="{}" status-code=200
+^https:\/\/advertise\.bczeducation\.cn\/rpc\/advertise\/* data-type=text data="{}" status-code=200
+^https:\/\/ad\.bczcdn\.com\/cyaad\/images\/* data-type=text data="{}" status-code=200
+
+
+[MITM]
+hostname = %APPEND% advertise.baicizhan.com, advertise.bczeducation.cn, ad.bczcdn.com

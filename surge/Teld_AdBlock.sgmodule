@@ -1,0 +1,32 @@
+#!name=特来电去弹窗与广告
+#!desc=基于特来电 iOS 8.2.0 抓包数据生成：拦截第三方广告 SDK、清空弹窗与拉新接口、关闭 CMS 广告/开屏/浮窗开关，并通过刷新时间戳自动清空本地已缓存的首页轮播广告弹窗（需 Surge iOS 5.14+ 并开启 MITM）。
+#!category=去广告
+#!system=ios
+
+[Rule]
+# 拦截第三方聚合广告 SDK（激活鸟 UnionSDK）与字节/穿山甲广告日志接口
+DOMAIN-SUFFIX,jihuoniao.com,REJECT
+DOMAIN,applog.zijieapi.com,REJECT
+DOMAIN,log.zijieapi.com,REJECT
+
+[Map Local]
+# 1. 屏蔽用户弹窗消息接口（返回合法空响应）
+^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=MNCSrv-GetUserPopupMsg(&|$) data-type=text data="{\"data\":null,\"errcode\":\"\",\"errmsg\":\"\",\"state\":\"1\",\"errstack\":null}" status-code=200 header="Content-Type: application/json; charset=utf-8"
+
+# 2. 屏蔽邀请拉新活动弹窗/推广（30元券包等）
+^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=ProSrv-GetInviteNewActivityInfo(&|$) data-type=text data="{\"state\":1,\"errcode\":null,\"errmsg\":null,\"data\":null}" status-code=200 header="Content-Type: application/json; charset=utf-8"
+
+[Body Rewrite]
+# 3. 关闭特来电 App 全局开关配置（TeldAppSwitches）中的广告/开屏/弹窗/浮窗/抖音引导，保留业务配置
+http-response-jq ^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=CMS-GetConfigRelease(&|$) 'if ((.data | type == "object") and .data.ConfigIdent == "TeldAppSwitches" and (.data.ConfigContent | type == "string")) then .data.ConfigContent |= (try (fromjson | .ADSDKSwitch = "0" | .ADSDKSwitchType = "0" | .splashADSwitch = "0" | .splashADSwitchV2 = "0" | .ADScopeSwitch = "0" | .StartScreenShowNum = "0" | .cmsPopOvertimePreCharge = "0" | .disableDeluFloatingWidget = "1" | .chargingAD = [] | .isActivityActive = "0" | .newCommentActivity = "0" | .deluEntryLottieUrl = "" | (if (.douyinGuide | type == "object") then .douyinGuide.enable = "0" | .douyinGuide.limit = "0" else . end) | (if (.rechargeAd | type == "object") then .rechargeAd.adID = "" | .rechargeAd.adText = "" | .rechargeAd.adTextMe = "" | .rechargeAd.adImg = "" | .rechargeAd.adImgH5 = "" else . end) | tojson) catch .) else . end'
+
+# 4. 关键：将广告/弹窗/轮播图资源的变更时间戳推后，强制 App 丢弃本地旧缓存并重新向服务端拉取（从而被下方第 5 条规则清空）
+http-response-jq ^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=CMS-GetCityChangedResources(&|$) 'if (.data | type == "array") then .data |= map(if (.ResourceCode == "CMS-GetAppAd" or .ResourceCode == "CMS-GetAppHomeActivities" or .ResourceCode == "CMS-GetBannerByType" or .ResourceCode == "CMS-GetMpAdList" or .ResourceCode == "CMS-GetMPBannerByType" or .ResourceCode == "CMS-GetMPBannerByType-V0500") then .Timestamp = ((.Timestamp // 0) + 1000000000000) else . end) else . end'
+
+# 5. 清空 App 弹窗广告、首页活动、轮播广告接口返回的素材列表（兼容数组和对象结构，避免类型报错）
+http-response-jq ^https?:\/\/sg\.teld\.cn\/api\/invoke\?SID=(CMS-GetAppAd|CMS-GetAppHomeActivities|CMS-GetBannerByType|CMS-GetMpAdList|CMS-GetMPBannerByType(-V0500)?)(&|$) 'if (.data | type == "array") then .data = [] elif (.data | type == "object") then .data |= with_entries(if (.value | type == "array") then .value = [] elif (.value | type == "object") then .value |= with_entries(if (.value | type == "array") then .value = [] else . end) else . end) else .data = [] end'
+
+[MITM]
+# 特来电 sg.teld.cn 对请求头 TELDAppID 区分大小写；关闭 HTTP/2 MITM 可避免请求头被转小写导致 TTP-SG-1004 报错
+h2 = false
+hostname = %APPEND% sg.teld.cn
