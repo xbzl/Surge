@@ -1,78 +1,46 @@
 // 作者：Bailan
-// 隐藏淘宝底部导航栏「视频」tab：拦截 mtop 响应，删除底栏配置中标题为「视频」/ bizCode 含 guangguang 的项。
+// 隐藏淘宝底部导航栏「视频」tab。
+// 底栏皮肤/配置接口 mtop.wireless.skin.atmosphere.info 的 global.ignoreTabs
+// 是服务端下发的「忽略的 tab」列表，把视频 tab 的标识写进去即可隐藏。
 (function () {
   var body = $response.body;
-  if (!body || (body.indexOf("视频") === -1 && body.indexOf("guangguang") === -1)) {
-    $done({});
-    return;
-  }
+  if (!body) { $done({}); return; }
   var obj;
-  try {
-    obj = JSON.parse(body);
-  } catch (e) {
-    $done({});
-    return;
-  }
+  try { obj = JSON.parse(body); } catch (e) { $done({}); return; }
+
   var changed = false;
+  var now = Date.now();
+  var far = String(now + 365 * 24 * 3600 * 1000);
 
-  function isVideoTab(item) {
-    if (!item || typeof item !== "object") return false;
-    var c = item.content || item;
-    var title = String(c.title || c.name || c.tabName || c.text || "");
-    var biz = String(c.bizCode || c.code || c.tabId || c.id || "").toLowerCase();
-    return title === "视频" || biz.indexOf("guangguang") !== -1;
-  }
-
-  function looksLikeTabList(arr) {
-    if (!Array.isArray(arr) || arr.length < 3 || arr.length > 8) return false;
-    var hits = 0;
-    for (var i = 0; i < arr.length; i++) {
-      var it = arr[i];
-      if (!it || typeof it !== "object") continue;
-      var c = it.content || it;
-      var title = String(c.title || c.name || c.tabName || c.text || "");
-      if (["首页", "视频", "消息", "购物车", "我的淘宝", "我的", "逛逛"].indexOf(title) !== -1) hits++;
+  function setIgnoreTabs(global) {
+    if (!global || typeof global !== "object") return;
+    var candidates = "guangguang,video,shipin,tab_video,tab_guangguang";
+    var cur = global.ignoreTabs;
+    if (Array.isArray(cur) && cur.length) {
+      for (var i = 0; i < cur.length; i++) {
+        if (cur[i] && typeof cur[i] === "object") {
+          cur[i].content = candidates;
+          cur[i].gmt_start = String(now - 86400000);
+          cur[i].gmt_end = far;
+        }
+      }
+    } else {
+      global.ignoreTabs = [{ content: candidates, gmt_start: String(now - 86400000), gmt_end: far }];
     }
-    return hits >= 3;
+    changed = true;
   }
 
   function walk(node, depth) {
-    if (!node || depth > 16 || typeof node !== "object") return;
-    if (Array.isArray(node)) {
-      if (looksLikeTabList(node)) {
-        for (var i = node.length - 1; i >= 0; i--) {
-          if (isVideoTab(node[i])) {
-            node.splice(i, 1);
-            changed = true;
-          }
-        }
-      }
-      for (var j = 0; j < node.length; j++) walk(node[j], depth + 1);
-      return;
+    if (!node || depth > 12 || typeof node !== "object") return;
+    if (node.global && typeof node.global === "object" && ("ignoreTabs" in node.global || "actionBarBackgroundColor" in node.global)) {
+      setIgnoreTabs(node.global);
     }
-    // tabBar.item 可能是以数字为 key 的对象
-    if (node.tabBar && node.tabBar.item && typeof node.tabBar.item === "object" && !Array.isArray(node.tabBar.item)) {
-      var items = node.tabBar.item;
-      var keys = Object.keys(items).sort(function (a, b) { return Number(a) - Number(b); });
-      var kept = [];
-      var removed = false;
-      for (var k = 0; k < keys.length; k++) {
-        if (isVideoTab(items[keys[k]])) removed = true;
-        else kept.push(items[keys[k]]);
-      }
-      if (removed && kept.length >= 3) {
-        var next = {};
-        for (var m = 0; m < kept.length; m++) next[String(m)] = kept[m];
-        node.tabBar.item = next;
-        changed = true;
-      }
-    }
-    for (var key in node) walk(node[key], depth + 1);
+    for (var k in node) walk(node[k], depth + 1);
   }
 
   walk(obj, 0);
   if (changed) {
-    console.log("[淘宝隐藏视频Tab] 已移除底部视频 tab");
+    console.log("[淘宝隐藏视频Tab] 已写入 ignoreTabs");
     $done({ body: JSON.stringify(obj) });
   } else {
     $done({});
