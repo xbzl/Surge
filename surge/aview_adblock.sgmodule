@@ -16,6 +16,20 @@ DOMAIN,sdk.hzzfcm.com,REJECT
 DOMAIN,sdk-adx.shanghailingye.cn,REJECT
 DOMAIN,sdk-track.66mobi.com,REJECT
 
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,v2mi.gdt.qq.com,REJECT
+DOMAIN,win.gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
+DOMAIN-SUFFIX,buluken.com,REJECT
+DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN-SUFFIX,datads.cn,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN,api.shanghailingye.cn,REJECT
+DOMAIN-SUFFIX,hzzfcm.com,REJECT
+DOMAIN-SUFFIX,hubcloud.com.cn,REJECT
+
 [Script]
 Aview去广告 = type=http-response, pattern=^https?:\/\/api\.hcciot\.com\/CloudServer\/userInfoTask\/v2\/getAdvertiseDetailV2, requires-body=1, timeout=10, script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/aview-adblock.js, script-update-interval=86400
 
