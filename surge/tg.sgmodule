@@ -1,7 +1,7 @@
 
 #!name=Telegram外链跳转-客户端可配置版
 #!desc=完整移植Loon Telegram外链跳转插件，支持六种客户端协议，保留原版全部跳转规则。
-#!author=OpenAI
+#!author=Bailan
 #!icon=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Telegram.png
 #!arguments=scheme:tg
 #!arguments-desc=客户端协议：tg=Telegram/Nagram，sg=Swiftgram，turrit=Turrit，ime=iMe，ng=Nicegram，lingo=Lingogram

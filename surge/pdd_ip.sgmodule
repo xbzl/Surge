@@ -1,4 +1,5 @@
 #!name=拼多多补充IP
+#!author=Bailan
 #!desc=补充当前网络下漏网的拼多多裸 IP 长连接拦截
 
 [Rule]

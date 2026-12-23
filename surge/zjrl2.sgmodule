@@ -1,6 +1,6 @@
 #!name= 追剧日历解锁
 #!desc= 解锁pro
-#!author= Bailan
+#!author=Bailan
 
 [Script]
 zjrl Pro = type=http-response,pattern=^https?:\/\/api\.rc-backup\.com\/v1\/subscribers(?:\/.*)?$,script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/zjrl2.js

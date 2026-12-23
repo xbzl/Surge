@@ -1,4 +1,5 @@
 #!name=特来电去弹窗与广告
+#!author=Bailan
 #!desc=基于特来电 iOS 8.2.0（2026-12-19 10:58 & 11:08 抓包）更新：修复 jq Bug，补齐 CMS-GetStaChangedResources（充电中横幅缓存刷新）、sgi.teld.cn 大写 Invoke、中国移动畅由积分兑换域名拦截及底部 Tab 红标清理（需 Surge iOS 5.14+ 并开启 MITM 与重写）。
 #!category=去广告
 #!system=ios

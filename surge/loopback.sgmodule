@@ -1,5 +1,6 @@
 
 #!name=IP Loopback
+#!author=Bailan
 #!desc=10.7.0.1 本机代理回环
 
 [General]

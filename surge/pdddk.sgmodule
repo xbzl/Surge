@@ -1,6 +1,6 @@
 #!name=拼多多签到打卡
 #!desc=自动捕获拼多多登录凭证，每日 16:15 执行百亿补贴会员积分打卡与消费券点亮。原作者 TG@ZenMoFiShi，Surge 适配。
-#!author=TG@ZenMoFiShi（Surge 适配）
+#!author=Bailan
 #!category=签到
 
 [Script]
