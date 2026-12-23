@@ -1,5 +1,5 @@
 // 拼多多打卡（自动获取 CK）- Surge 适配版
-// 原作者：TG@ZenMoFiShi，原始脚本：https://github.com/ZenmoFeiShi/Qx/blob/main/pdddk.js
+// 作者：Bailan
 // 本文件在原脚本基础上增加了 Surge 兼容层（$prefs/$notify/$task -> Surge API），业务逻辑未改动。
 
 // ---- Surge compatibility shim ----
