@@ -1,0 +1,23 @@
+#!name=Aview去广告
+#!desc=移除 Aview 开屏广告与广告位开关。
+#!author=Bailan
+#!category=去广告
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/2b/3f/47/2b3f47c9-c423-6eef-cca3-a20089e2cb7a/AppIcon-1x_U007emarketing-0-8-0-sRGB-85-220-0.png/100x100bb.jpg
+
+[Rule]
+DOMAIN-SUFFIX,ad.gameley.com,REJECT
+DOMAIN,sdk.beizi.biz,REJECT
+DOMAIN-SUFFIX,adbiding.com,REJECT
+DOMAIN,ad-api.adn-plus.com.cn,REJECT
+DOMAIN,sdk.1rtb.net,REJECT
+DOMAIN,tracker.yfanads.com,REJECT
+DOMAIN-SUFFIX,anythinktech.com,REJECT
+DOMAIN,sdk.hzzfcm.com,REJECT
+DOMAIN,sdk-adx.shanghailingye.cn,REJECT
+DOMAIN,sdk-track.66mobi.com,REJECT
+
+[Script]
+Aview去广告 = type=http-response, pattern=^https?:\/\/api\.hcciot\.com\/CloudServer\/userInfoTask\/v2\/getAdvertiseDetailV2, requires-body=1, timeout=10, script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/aview-adblock.js, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% api.hcciot.com
