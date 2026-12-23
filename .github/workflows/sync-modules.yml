@@ -1,0 +1,56 @@
+name: Sync upstream adblock modules
+on:
+  schedule:
+    - cron: "23 20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync modules from upstream
+        run: |
+          python3 - <<'PYEOF'
+          import urllib.request, urllib.parse, json, re, os
+          def fetch(u):
+              return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode('utf-8','replace')
+          def appicon(term):
+              u="https://itunes.apple.com/search?"+urllib.parse.urlencode({"term":term,"country":"cn","entity":"software","limit":1})
+              d=json.load(urllib.request.urlopen(u,timeout=15))
+              return d["results"][0]["artworkUrl100"]
+          JOBS=[
+           ("https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule","surge/taobao_adblock.sgmodule","淘宝"),
+           ("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule","surge/jd_adblock.sgmodule","京东"),
+           ("https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/PDDPure.sgmodule","surge/pdd_adblock.sgmodule","拼多多"),
+          ]
+          for url,path,app in JOBS:
+              txt=fetch(url)
+              for m in sorted(set(re.findall(r'script-path=(https://raw\.githubusercontent\.com/[^\s,]+)',txt))):
+                  local='scripts/'+os.path.basename(m)
+                  os.makedirs('scripts',exist_ok=True)
+                  open(local,'w').write(fetch(m))
+                  txt=txt.replace(m,'https://raw.githubusercontent.com/xbzl/Surge/main/'+local)
+              txt=re.sub(r'(?m)^#!author=.*$','#!author=Bailan',txt)
+              if '#!author=' not in txt: txt=txt.replace('#!name=','#!author=Bailan\n#!name=',1)
+              icon=appicon(app)
+              if re.search(r'(?m)^#!icon=',txt): txt=re.sub(r'(?m)^#!icon=.*$','#!icon='+icon,txt)
+              else: txt=txt.replace('#!author=Bailan','#!author=Bailan\n#!icon='+icon,1)
+              if re.search(r'(?m)^#!category=',txt): txt=re.sub(r'(?m)^#!category=.*$','#!category=去广告',txt)
+              else: txt=txt.replace('#!icon=','#!category=去广告\n#!icon=',1)
+              os.makedirs(os.path.dirname(path),exist_ok=True)
+              open(path,'w').write(txt)
+          print("done")
+          PYEOF
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add surge/taobao_adblock.sgmodule surge/jd_adblock.sgmodule surge/pdd_adblock.sgmodule scripts/
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Sync upstream adblock modules $(date -u +%F)"
+            git push
+          fi
