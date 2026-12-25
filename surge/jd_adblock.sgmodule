@@ -1,7 +1,7 @@
 #!name=Hey京东！
 #!desc=v22：支持京东 16.2.0、京东外卖 16.1.83。主要功能：去除开屏广告及各类弹窗广告，精简首页、商品页、订单页、外卖页和我的页面。自定义：京东「我的 → 设置 → 去广告设置」（秒送页按钮和超级补贴的开关只在这里），或模块参数。
 #!author=Bailan
-#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/22/0b/aa220b2c-8222-cce8-2101-b743dcf9cda2/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d2/f1/2f/d2f12f9e-49e3-6909-6fda-7daf39620866/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg
 #!category=去广告
 #!date=2026-12-17
 #!version=22
