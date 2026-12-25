@@ -3,118 +3,61 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>\u53BB\u5E7F\u544A\u8BBE\u7F6E</title>
-<style>
-:root{--bg:#f5f5f7;--card:#fff;--text:#1c1c1e;--sub:#8e8e93;--line:#ececee;--accent:#ffda44;--accent-t:#1c1c1e;--on:#34c759}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--sub:#98989d;--line:#2c2c2e;--accent:#ffda44;--accent-t:#111;--on:#30d158}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;font-size:15px}
-.wrap{padding:calc(12px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom))}
-.subbar{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px;font-size:12px;color:var(--sub)}
-.ver{background:var(--card);color:var(--sub);padding:3px 9px;border-radius:99px;font-weight:600}
-.sec{font-size:13px;color:var(--sub);margin:16px 6px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card{background:var(--card);border-radius:14px;overflow:hidden}
-.row{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:none}
-.row .t{font-weight:500}.row .d{font-size:12px;color:var(--sub);margin-top:2px}
-.sw{position:relative;width:48px;height:28px;flex:0 0 48px}
-.sw input{opacity:0;width:0;height:0}
-.sl{position:absolute;inset:0;background:#d1d1d6;border-radius:28px;transition:.2s;cursor:pointer}
-.sl:before{content:"";position:absolute;width:24px;height:24px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-input:checked+.sl{background:var(--on)}
-input:checked+.sl:before{transform:translateX(20px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
-.chip{padding:7px 13px;border-radius:99px;font-size:13px;background:var(--bg);color:var(--text);border:1px solid var(--line);cursor:pointer;user-select:none}
-.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
-.mini-btns{display:flex;gap:8px;flex-shrink:0}
-.mini{border:none;background:var(--card);color:var(--text);font-size:12px;padding:4px 10px;border-radius:8px;cursor:pointer}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;gap:10px;z-index:20}
-.btn{flex:1;height:44px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
-.btn.save{background:var(--accent);color:var(--accent-t)}
-.btn.rst{flex:0 0 96px;background:var(--bg);color:var(--text)}
-.toast{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(0,0,0,.82);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;display:none;z-index:99;text-align:center;max-width:82%}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>去广告设置</title>
+<style>html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#f5f5f7!important;-webkit-text-size-adjust:100%}*{box-sizing:border-box}</style>
 </head>
-<body>
-<div class="wrap">
-<div class="subbar"><span>\u4FDD\u5B58\u540E\u5212\u6389\u95F2\u9C7C\u540E\u53F0\u91CD\u5F00\u5373\u53EF\u751F\u6548</span><span class="ver">Hey\u95F2\u9C7C\uFF01v5</span></div>
-
-<div class="sec"><span>\u9996\u9875\u9876\u680F\u4FDD\u7559\u680F\u76EE\uFF08\u300C\u9996\u9875\u300D\u9ED8\u8BA4\u5FC5\u7559\uFF09</span></div>
-<div class="card">
-  <label class="row"><div><div class="t">\u663E\u793A\u300C\u96C6\u5E02\u300D</div><div class="d">\u9876\u680F\u7B2C\u4E8C\u4E2A\u680F\u76EE\uFF08\u5E26\u7EA2\u5305\u89D2\u6807\uFF09</div></div><span class="sw"><input type="checkbox" id="show_market"><span class="sl"></span></span></label>
-  <label class="row"><div><div class="t">\u663E\u793A\u300C\u5708\u5B50\u300D</div><div class="d">\u9876\u680F\u7B2C\u4E09\u4E2A\u680F\u76EE</div></div><span class="sw"><input type="checkbox" id="show_circle"><span class="sl"></span></span></label>
-  <label class="row"><div><div class="t">\u663E\u793A\u300C\u56DE\u6536\u300D</div><div class="d">\u9876\u680F\u7B2C\u56DB\u4E2A\u680F\u76EE</div></div><span class="sw"><input type="checkbox" id="show_recycle"><span class="sl"></span></span></label>
+<body style="margin:0;padding:14px;background:#f5f5f7;color:#1c1c1e;font-family:-apple-system,sans-serif;font-size:15px;line-height:1.45">
+<div style="font-size:12px;color:#8e8e93;margin:2px 2px 6px 2px">保存后划掉闲鱼后台重开即可生效 · Hey闲鱼 v5</div>
+<div style="font-size:13px;color:#8e8e93;margin:18px 2px 8px 2px">首页顶栏保留栏目（「首页」默认必留）</div>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="show_market" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">显示「集市」</span><br><span style="font-size:12px;color:#8e8e93">顶栏第二个栏目（带红包角标）</span></label>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="show_circle" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">显示「圈子」</span><br><span style="font-size:12px;color:#8e8e93">顶栏第三个栏目</span></label>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="show_recycle" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">显示「回收」</span><br><span style="font-size:12px;color:#8e8e93">顶栏第四个栏目</span></label>
+<div style="font-size:13px;color:#8e8e93;margin:18px 2px 8px 2px">首页额外标签（「关注 / 推荐」固定必留）</div>
+<div style="background:#ffffff;padding:12px;border-radius:12px">
+<div style="margin:0 0 10px 0"><button id="btnNoneTabs" style="border:1px solid #ddd;background:#f5f5f7;font-size:13px;padding:6px 14px;border-radius:8px">全不选</button> <button id="btnAllTabs" style="border:1px solid #ddd;background:#f5f5f7;font-size:13px;padding:6px 14px;border-radius:8px">全选</button></div>
+<div id="tabChips"></div>
 </div>
-
-<div class="sec">
-  <span>\u9996\u9875\u989D\u5916\u6807\u7B7E\uFF08\u300C\u5173\u6CE8 / \u63A8\u8350\u300D\u56FA\u5B9A\u5FC5\u7559\uFF09</span>
-  <div class="mini-btns">
-    <button class="mini" id="btnNoneTabs">\u5168\u4E0D\u9009</button>
-    <button class="mini" id="btnAllTabs">\u5168\u9009</button>
-  </div>
+<div style="font-size:13px;color:#8e8e93;margin:18px 2px 8px 2px">净化开关</div>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="home_kk" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">去首页金刚区</span><br><span style="font-size:12px;color:#8e8e93">隐藏首页顶部大图标推广区</span></label>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="clean_search" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">精简搜索页（含去 AI）</span><br><span style="font-size:12px;color:#8e8e93">去除搜索热词、热榜、搜索发现及结果页 AI 标签</span></label>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="clean_detail_rec" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">去详情页底部同类推荐</span><br><span style="font-size:12px;color:#8e8e93">隐藏商品详情页底部「猜你喜欢 / 逛了又逛」（默认关）</span></label>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="clean_my" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">精简我的页面</span><br><span style="font-size:12px;color:#8e8e93">去除猜你喜欢、回收推广与闲鱼币卡片（保留顶部）</span></label>
+<label style="display:block;background:#ffffff;padding:14px;margin:0 0 8px 0;border-radius:12px;overflow:hidden"><input type="checkbox" id="clean_pub" style="float:right;width:24px;height:24px;margin:2px 0 0 10px"><span style="font-size:16px;font-weight:600;color:#1c1c1e">精简发布面板</span><br><span style="font-size:12px;color:#8e8e93">隐藏回收、废品、租房、扫码卖书等非二手入口</span></label>
+<div style="margin:20px 0 30px 0">
+<button id="btnSave" style="display:block;width:100%;height:48px;border:none;border-radius:12px;background:#ffda44;color:#1c1c1e;font-size:16px;font-weight:700;margin:0 0 10px 0">保存设置</button>
+<button id="btnReset" style="display:block;width:100%;height:44px;border:1px solid #ddd;border-radius:12px;background:#ffffff;color:#1c1c1e;font-size:15px">恢复默认</button>
 </div>
-<div class="card"><div class="chips" id="tabChips"></div></div>
-
-<div class="sec"><span>\u51C0\u5316\u5F00\u5173</span></div>
-<div class="card">
-  <label class="row"><div><div class="t">\u53BB\u9996\u9875\u91D1\u521A\u533A</div><div class="d">\u9690\u85CF\u9996\u9875\u9876\u90E8\u5927\u56FE\u6807\u63A8\u5E7F\u533A</div></div><span class="sw"><input type="checkbox" id="home_kk"><span class="sl"></span></span></label>
-  <label class="row"><div><div class="t">\u7CBE\u7B80\u641C\u7D22\u9875\uFF08\u542B\u53BB AI\uFF09</div><div class="d">\u53BB\u9664\u641C\u7D22\u70ED\u8BCD\u3001\u70ED\u699C\u3001\u641C\u7D22\u53D1\u73B0\u53CA\u7ED3\u679C\u9875 AI \u6807\u7B7E</div></div><span class="sw"><input type="checkbox" id="clean_search"><span class="sl"></span></span></label>
-  <label class="row"><div><div class="t">\u53BB\u8BE6\u60C5\u9875\u5E95\u90E8\u540C\u7C7B\u63A8\u8350</div><div class="d">\u9690\u85CF\u5546\u54C1\u8BE6\u60C5\u9875\u5E95\u90E8\u300C\u731C\u4F60\u559C\u6B22 / \u901B\u4E86\u53C8\u901B\u300D\uFF08\u9ED8\u8BA4\u5173\uFF09</div></div><span class="sw"><input type="checkbox" id="clean_detail_rec"><span class="sl"></span></span></label>
-  <label class="row"><div><div class="t">\u7CBE\u7B80\u6211\u7684\u9875\u9762</div><div class="d">\u53BB\u9664\u731C\u4F60\u559C\u6B22\u3001\u56DE\u6536\u63A8\u5E7F\u4E0E\u95F2\u9C7C\u5E01\u5361\u7247\uFF08\u4FDD\u7559\u9876\u90E8\uFF09</div></div><span class="sw"><input type="checkbox" id="clean_my"><span class="sl"></span></span></label>
-  <label class="row"><div><div class="t">\u7CBE\u7B80\u53D1\u5E03\u9762\u677F</div><div class="d">\u9690\u85CF\u56DE\u6536\u3001\u5E9F\u54C1\u3001\u79DF\u623F\u3001\u626B\u7801\u5356\u4E66\u7B49\u975E\u4E8C\u624B\u5165\u53E3</div></div><span class="sw"><input type="checkbox" id="clean_pub"><span class="sl"></span></span></label>
-</div>
-</div>
-
-<div class="bar">
-  <button class="btn rst" id="btnReset">\u6062\u590D\u9ED8\u8BA4</button>
-  <button class="btn save" id="btnSave">\u4FDD\u5B58\u8BBE\u7F6E</button>
-</div>
-<div class="toast" id="toast"></div>
-
+<div id="toast" style="display:none;position:fixed;left:10%;right:10%;top:42%;background:rgba(0,0,0,0.85);color:#ffffff;padding:12px;border-radius:12px;font-size:14px;text-align:center;z-index:99"></div>
 <script>
 const OPT_TABS = ${JSON.stringify(ae)};
 const OPT_SET = new Set(OPT_TABS);
 let cfg = ${e};
 const boolKeys = ["show_market","show_circle","show_recycle","home_kk","clean_search","clean_detail_rec","clean_my","clean_pub"];
-let selectedTabs = new Set((Array.isArray(cfg.home_tabs) ? cfg.home_tabs : ["\u65B0\u53D1"]).filter(t => OPT_SET.has(t)));
-
-function showToast(msg){
-  const el=document.getElementById("toast");
-  el.textContent=msg;el.style.display="block";
-  clearTimeout(window._tt);
-  window._tt=setTimeout(()=>{el.style.display="none";},2200);
-}
+let selectedTabs = new Set((Array.isArray(cfg.home_tabs) ? cfg.home_tabs : ["新发"]).filter(t => OPT_SET.has(t)));
+function showToast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(window._tt);window._tt=setTimeout(()=>{el.style.display="none";},2200);}
 function render(){
   for(const k of boolKeys){const el=document.getElementById(k);if(el)el.checked=!!cfg[k];}
-  const box=document.getElementById("tabChips");
-  box.innerHTML="";
+  const box=document.getElementById("tabChips");box.innerHTML="";
   for(const name of OPT_TABS){
-    const d=document.createElement("div");
-    d.className="chip"+(selectedTabs.has(name)?" on":"");
+    const d=document.createElement("span");
+    const on=selectedTabs.has(name);
+    d.style.cssText="display:inline-block;padding:7px 13px;margin:0 8px 8px 0;border-radius:99px;font-size:13px;border:1px solid #e5e5e5;"+(on?"background:#ffda44;color:#1c1c1e;font-weight:600":"background:#f5f5f7;color:#1c1c1e");
     d.textContent=name;
-    d.onclick=()=>{
-      if(selectedTabs.has(name)) selectedTabs.delete(name);
-      else selectedTabs.add(name);
-      render();
-    };
+    d.onclick=()=>{if(selectedTabs.has(name))selectedTabs.delete(name);else selectedTabs.add(name);render();};
     box.appendChild(d);
   }
 }
 document.getElementById("btnNoneTabs").onclick=()=>{selectedTabs=new Set();render();};
 document.getElementById("btnAllTabs").onclick=()=>{selectedTabs=new Set(OPT_TABS);render();};
-document.getElementById("btnReset").onclick=()=>{
-  cfg={show_market:false,show_circle:false,show_recycle:false,home_tabs:["\u5173\u6CE8","\u63A8\u8350","\u65B0\u53D1"],home_kk:true,clean_search:true,clean_detail_rec:false,clean_my:true,clean_pub:true};
-  selectedTabs=new Set(["\u65B0\u53D1"]);render();showToast("\u5DF2\u6062\u590D\u9ED8\u8BA4\uFF0C\u8BF7\u70B9\u4FDD\u5B58");
-};
+document.getElementById("btnReset").onclick=()=>{cfg={show_market:false,show_circle:false,show_recycle:false,home_tabs:["关注","推荐","新发"],home_kk:true,clean_search:true,clean_detail_rec:false,clean_my:true,clean_pub:true};selectedTabs=new Set(["新发"]);render();showToast("已恢复默认，请点保存");};
 document.getElementById("btnSave").onclick=async()=>{
-  const out={home_tabs:["\u5173\u6CE8","\u63A8\u8350"].concat(OPT_TABS.filter(t=>selectedTabs.has(t)))};
+  const out={home_tabs:["关注","推荐"].concat(OPT_TABS.filter(t=>selectedTabs.has(t)))};
   for(const k of boolKeys){out[k]=!!document.getElementById(k).checked;}
   try{
     const r=await fetch("https://h5.m.goofish.com/hey-xianyu-settings/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(out)});
-    if(r.ok) showToast("\u5DF2\u4FDD\u5B58\uFF01\u5212\u6389\u95F2\u9C7C\u540E\u53F0\u91CD\u5F00\u5373\u53EF\u751F\u6548");
-    else showToast("\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6A21\u5757\u662F\u5426\u542F\u7528");
-  }catch(e){showToast("\u4FDD\u5B58\u5931\u8D25\uFF1A"+e);}
+    if(r.ok)showToast("已保存！划掉闲鱼后台重开即可生效");else showToast("保存失败，请检查模块是否启用");
+  }catch(err){showToast("保存失败："+err);}
 };
 render();
 <\/script>
