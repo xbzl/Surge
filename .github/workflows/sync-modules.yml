@@ -13,9 +13,15 @@ jobs:
       - name: Sync modules from upstream
         run: |
           python3 - <<'PYEOF'
-          import urllib.request, urllib.parse, json, re, os
+          import urllib.request, urllib.parse, json, re, os, time
           def fetch(u):
-              return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode('utf-8','replace')
+              for i in range(5):
+                  try:
+                      return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode('utf-8','replace')
+                  except Exception as e:
+                      print('retry',i+1,u,e)
+                      if i==4: raise
+                      time.sleep(15*(i+1))
           def appicon(term):
               u="https://itunes.apple.com/search?"+urllib.parse.urlencode({"term":term,"country":"cn","entity":"software","limit":1})
               d=json.load(urllib.request.urlopen(u,timeout=15))
