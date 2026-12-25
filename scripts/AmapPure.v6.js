@@ -71,8 +71,11 @@ function homeStream(text) {
       changed = true;
       continue;
     }
-    if ("next_page_num" in ev) {
+    // 本地补丁：结尾事件带 has_more:true（没有 next_page_num），信息流卡删完后 App 还以为有下一页，
+    // 在常去地点行下面挂「精彩内容马上就来...」加载占位 + 资质页脚。把 has_more 一并关掉。
+    if ("next_page_num" in ev || ev.has_more === true) {
       delete ev.next_page_num;
+      if (ev.has_more === true) ev.has_more = false;
       lines[di] = "data: " + JSON.stringify(ev);
       kept.push(lines.join("\n"));
       changed = true;
@@ -96,7 +99,10 @@ function homeHasCards(text) {
   return /"card_id"\s*:\s*"(?:NestCard|QSLocalCardContainer)"/.test(text) || /"NestCard"/.test(text);
 }
 function homeIsEmptyError(text) {
-  return /"code"\s*:\s*"60001"/.test(text) && !homeHasCards(text) && text.length < 20000;
+  if (homeHasCards(text) || text.length >= 20000) return false;
+  // 本地补丁：还有一种空刷新——只有结尾事件（is_done:true、has_more:true）、没有任何卡片，也没有 60001。
+  // 不顶替的话首页下面会空着挂「精彩内容马上就来...」占位。
+  return /"code"\s*:\s*"60001"/.test(text) || (/"is_done"\s*:\s*true/.test(text) && text.length < 4000);
 }
 function homeRemember(text) {
   if (!homeHasCards(text)) return;
@@ -296,7 +302,14 @@ const SPLASH_NONE = '{"result":"false","code":"7","message":"Not found.","versio
     if (/\/v1\/ai_rec\/home_qs(?:\?|$)/.test(url)) {
       if (homeIsEmptyError(body)) {
         const last = homeReplay();
-        return last ? $done({ body: last }) : pass();
+        if (last) {
+          // 旧缓存里可能还带 has_more:true，过一遍 homeStream 关掉
+          const cleaned = homeStream(last);
+          return $done({ body: cleaned === null ? last : cleaned });
+        }
+        // 没缓存可顶替时至少把 has_more 关掉，别让 App 挂加载占位
+        const out0 = homeStream(body);
+        return out0 === null ? pass() : $done({ body: out0 });
       }
       const out = homeStream(body);
       homeRemember(out === null ? body : out);
