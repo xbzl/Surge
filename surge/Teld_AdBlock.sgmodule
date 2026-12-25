@@ -1,6 +1,6 @@
 #!name=特来电去弹窗与广告
 #!author=Bailan
-#!desc=基于特来电 iOS 8.2.0（2026-12-19 10:58 & 11:08 抓包）更新：修复 jq Bug，补齐 CMS-GetStaChangedResources（充电中横幅缓存刷新）、sgi.teld.cn 大写 Invoke、中国移动畅由积分兑换域名拦截及底部 Tab 红标清理（需 Surge iOS 5.14+ 并开启 MITM 与重写）。
+#!desc=基于特来电 iOS 8.2.0（2026-12-19 10:58 & 11:08 抓包）更新：修复 jq Bug，补齐 CMS-GetStaChangedResources（充电中横幅缓存刷新）、sgi.teld.cn 大写 Invoke、中国移动畅由积分兑换域名拦截及底部 Tab 红标清理；2026-12-25 补电站详情页轮播横幅（ATMS-MissioncenterSlideshow 中 CMS_StationAd 条目）清理（需 Surge iOS 5.14+ 并开启 MITM 与重写）。
 #!category=去广告
 #!system=ios
 
@@ -40,6 +40,9 @@ http-response-jq ^https?:\/\/sgi?\.teld\.cn\/api\/[iI]nvoke\?SID=CMS-GetStaChang
 
 # 6. 清空首页/电站/充电页广告、轮播图、商城 Banner 及底部 Tab 角标接口返回的列表（兼容 sg/sgi 与 invoke/Invoke）
 http-response-jq ^https?:\/\/sgi?\.teld\.cn\/api\/[iI]nvoke\?SID=(CMS-GetAppAd|CMS-GetAppHomeActivities|CMS-GetBannerByType|CMS-GetMpAdList|CMS-GetMPBannerByType(-V0500)?|CMS-GetAppBottomTabLabel|CMS-GetStationAds|CMS-GetPopupAdvertisementList|Mall-Banner-GetPageTypeBanners)(&|$) 'if (.data | type == "array") then .data = [] elif (.data | type == "object") then .data |= with_entries(if (.value | type == "array") then .value = [] elif (.value | type == "object") then .value |= with_entries(if (.value | type == "array") then .value = [] else . end) else . end) else .data = [] end'
+
+# 7. 清空电站详情页轮播横幅广告（移动积分/黑钻会员/贷款等，MissionFrom=CMS_StationAd；保留非广告轮播条目）
+http-response-jq ^https?:\/\/sgi?\.teld\.cn\/api\/[iI]nvoke\?SID=ATMS-MissioncenterSlideshow(&|$) 'if (.data | type == "array") then .data |= map(select(.MissionFrom != "CMS_StationAd")) else . end'
 
 [MITM]
 # 仅解密 sg.teld.cn 与 sgi.teld.cn（如启用上方可选的 c2.teld.cn 规则，请再追加 c2.teld.cn）
