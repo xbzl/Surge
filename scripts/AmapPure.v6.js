@@ -64,6 +64,13 @@ function homeStream(text) {
     const nest = nestKind(ev.component);
     if (nest === "other" || (nest === "spot" && seenSpot)) { changed = true; continue; }
     if (nest === "spot") seenSpot = true;
+    // 本地补丁：同一张 NestCard 里 freqSpot 与 scrollButton.list 是同一组常去地点，App 两边都画成一行，重复两遍。布局里实际渲染的是 scrollButton，清掉 freqSpot 那份。
+    if (nest === "spot" && dedupeNest(ev.component)) {
+      lines[di] = "data: " + JSON.stringify(ev);
+      kept.push(lines.join("\n"));
+      changed = true;
+      continue;
+    }
     if ("next_page_num" in ev) {
       delete ev.next_page_num;
       lines[di] = "data: " + JSON.stringify(ev);
@@ -116,6 +123,28 @@ function nestKind(comp) {
     if (nest === "spot") return nest;
   }
   return nest;
+}
+
+function dedupeNest(comp) {
+  const mods = comp && comp.data && comp.data.data && comp.data.data.modules;
+  if (!mods || typeof mods !== "object") return false;
+  let changed = false;
+  for (const k in mods) {
+    const m = mods[k];
+    if (!m || m.card_id !== "NestCard") continue;
+    const children = m.data && m.data.props && m.data.props.children;
+    if (!Array.isArray(children)) continue;
+    for (const c of children) {
+      const d = c && c.data;
+      const bd = d && d.bizData && d.bizData.data;
+      const sb = d && d.scrollButton;
+      if (bd && Array.isArray(bd.freqSpot) && bd.freqSpot.length && sb && Array.isArray(sb.list) && sb.list.length) {
+        bd.freqSpot = [];
+        changed = true;
+      }
+    }
+  }
+  return changed;
 }
 
 function isFeedCard(comp) {
@@ -208,7 +237,7 @@ function homeNotice(j) {
 }
 
 // ---------- 3. 我的页 ----------
-const MINE_DROP = /^(?:MineMemberRecommendTaskCard|UserCircleCard|PopularActivitiesCard|ContentCenterFeedCard)/;
+const MINE_DROP = /^(?:MineMemberRecommendTaskCard|UserCircleCard|NewUserCircleCard|CommonActivityCard|PopularActivitiesCard|ContentCenterFeedCard)/;
 
 function minePage(j) {
   const list = j.data && j.data.cardList;
@@ -227,7 +256,20 @@ function minePage(j) {
     if (cut !== null && typeof c.weight === "number" && c.weight <= cut) return false;
     return !!t;
   });
-  if (v.length === list.length) return false;
+  // 本地补丁：订单/收藏行下面「XX地点 去评价」是待评价入口的 tips；水豚噜噜是车主卡 personalizedNav.recommendCard 推荐位。
+  let inner = false;
+  for (const c of v) {
+    const content = c && c.content;
+    if (!content || typeof content !== "object") continue;
+    if (Array.isArray(content.entranceList_1)) {
+      for (const e of content.entranceList_1) {
+        if (e && Array.isArray(e.tips) && e.tips.length) { e.tips = []; inner = true; }
+      }
+    }
+    const nav = content.personalizedNav;
+    if (nav && nav.recommendCard) { nav.recommendCard = null; inner = true; }
+  }
+  if (v.length === list.length && !inner) return false;
   j.data.cardList = v;
   return true;
 }
