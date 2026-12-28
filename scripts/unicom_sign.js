@@ -445,11 +445,29 @@ async function runAccount(acc, index) {
 
   // 3. 若未签到，执行每日签到
   if (!todaySigned) {
-    const signRes = await httpRequest("POST", {
+    // 注意：不要带空的 shareCl/shareCode，服务端会对空值做格式校验并报
+    // 「必须包含字母、数字或下划线」导致签到失败（2026-12-28 实测）。
+    // 先发空 body；若仍报同一校验错误，再只带 channelFlag 重试一次。
+    let signRes = await httpRequest("POST", {
       url: "https://activity.10010.com/sixPalaceGridTurntableLottery/signin/daySign",
       headers: buildSignHeaders(acc, true),
-      body: "channelFlag=&shareCl=&shareCode=",
+      body: "",
     });
+    let signJsonTry = safeParse(signRes.body);
+    if (
+      signRes.err ||
+      !isPlainObj(signJsonTry) ||
+      signJsonTry.code !== "0000"
+    ) {
+      const tryMsg = (signJsonTry && (signJsonTry.desc || signJsonTry.msg)) || "";
+      if (String(tryMsg).indexOf("必须包含") !== -1) {
+        signRes = await httpRequest("POST", {
+          url: "https://activity.10010.com/sixPalaceGridTurntableLottery/signin/daySign",
+          headers: buildSignHeaders(acc, true),
+          body: "channelFlag=shouye",
+        });
+      }
+    }
     const signJson = safeParse(signRes.body);
     if (!signRes.err && isPlainObj(signJson) && signJson.code === "0000") {
       const sd = signJson.data || {};
