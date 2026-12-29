@@ -1,0 +1,13 @@
+#!name=中国电信去广告（域名版）
+#!desc=中国电信 App 不允许 MITM，本模块只拦独立广告域名和 IP，不解密、不改数据。开屏动画走 cloud.189.cn / zt-app.go189.cn 的 HTTPS 路径、需 MITM 才能拦，域名版拦不掉。规则摘自 fmz200 广告拦截合集（2026-12-27 版）的中国电信条目。
+#!author=Bailan
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cd/8b/a7/cd8ba720-a9b2-6d93-668d-6cf2b111372d/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220.png/100x100bb.jpg
+#!category=去广告
+
+[Rule]
+DOMAIN,ad.21cn.com,REJECT
+DOMAIN,ad.k.21cn.com,REJECT
+DOMAIN,admarket.21cn.com,REJECT
+DOMAIN,adshows.21cn.com,REJECT
+IP-CIDR,122.229.8.47/32,REJECT,no-resolve
+IP-CIDR,122.229.29.89/32,REJECT,no-resolve
