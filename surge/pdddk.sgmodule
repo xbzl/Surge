@@ -1,13 +1,13 @@
 #!name=拼多多签到打卡
-#!desc=自动捕获拼多多登录凭证，每日 09:15 执行百亿补贴会员积分打卡与消费券点亮。Bailan 适配。
+#!desc=自动捕获拼多多登录凭证，每日 09:00 执行百亿补贴会员积分打卡与消费券点亮。Bailan 适配。
 #!author=Bailan
 #!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/eb/2a/b4/eb2ab478-e2b2-4c85-a238-47cacea5ff80/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/100x100bb.jpg
 #!category=签到
 
 [Script]
-拼多多签到-获取CK = type=http-request,pattern=^https:\/\/(m\.pinduoduo\.net\/|api\.pinduoduo\.com\/api\/|mobile\.yangkeduo\.com\/),requires-body=0,timeout=10,script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/pdddk.js?v=20261230a,script-update-interval=86400
+拼多多签到-获取CK = type=http-request,pattern=^https:\/\/(m\.pinduoduo\.net\/|api\.pinduoduo\.com\/api\/|mobile\.yangkeduo\.com\/),requires-body=0,timeout=10,script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/pdddk.js?v=20261230b,script-update-interval=86400
 
-拼多多签到 = type=cron,cronexp="15 9 * * *",wake-system=1,timeout=70,script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/pdddk.js?v=20261230a,script-update-interval=86400
+拼多多签到 = type=cron,cronexp="0 9 * * *",wake-system=1,timeout=70,script-path=https://raw.githubusercontent.com/xbzl/Surge/main/scripts/pdddk.js?v=20261230b,script-update-interval=86400
 
 [MITM]
 hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
